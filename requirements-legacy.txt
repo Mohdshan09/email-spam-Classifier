@@ -1,0 +1,10 @@
+# Full environment to re-run SpamClassifier.ipynb end to end (Step 00 baseline).
+# Python 3.12.4 (from notebook metadata).
+-r requirements.txt
+
+# Notebook-only (EDA, encoding detection, word clouds)
+chardet==4.0.0
+matplotlib==3.8.4
+seaborn==0.13.2
+wordcloud==1.9.3
+jupyter==1.0.0

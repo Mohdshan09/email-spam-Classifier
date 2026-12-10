@@ -1,0 +1,22 @@
+{
+  "dataset_rows": 5158,
+  "spam_count": 642,
+  "ham_count": 4516,
+  "train_rows": 4126,
+  "test_rows": 1032,
+  "cv_f1_mean": 0.9549,
+  "cv_f1_std": 0.0115,
+  "test_accuracy": 0.9922,
+  "test_precision_spam": 0.9918,
+  "test_recall_spam": 0.9453,
+  "test_f1_spam": 0.968,
+  "test_fpr": 0.0011,
+  "test_pr_auc": 0.9916,
+  "confusion_matrix": {
+    "tn": 903,
+    "fp": 1,
+    "fn": 7,
+    "tp": 121
+  },
+  "default_threshold": 0.5
+}

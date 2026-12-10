@@ -1,0 +1,47 @@
+# Single source of truth for all gate numbers.
+# Changes require approval + entry in artifacts/DECISIONS.md
+
+seed: 42
+
+gates:
+  deferred: ["05"]             # D1 — reported as DEFERRED, never PASS
+
+baseline:                      # Step 00 — filled automatically, then frozen
+  tolerance: 0.005             # Step 01 refactor must reproduce baseline within ±0.5%
+
+data:                          # Step 02
+  test_size: 0.2
+  max_duplicate_rate_after_clean: 0.0
+  train_test_overlap: 0        # exact-match texts shared across splits
+  min_class_ratio: 0.10        # minority class must be ≥10% of each split
+  max_class_ratio_drift: 0.02  # spam % difference between train and test
+
+# contact_form:                # D2 — numbers proposed at Step 02, need approval
+
+metrics:                       # Step 04 onward, on frozen test split
+  min_f1_spam: 0.93
+  min_recall_spam: 0.90
+  min_precision_spam: 0.97
+  max_fpr: 0.01                # ham wrongly flagged as spam
+  min_pr_auc: 0.95
+  max_cv_std_f1: 0.02          # 5-fold CV stability
+
+regression:
+  max_f1_drop: 0.005
+  max_recall_drop: 0.01
+
+latency:                       # Steps 05–07, single request, CPU
+  p95_ms: 50
+  api_p95_ms: 150
+
+packaging:                     # Step 06
+  prediction_parity: 1.0       # reloaded model must match 100% of labels
+  prob_tolerance: 1.0e-6
+
+api:                           # Step 07
+  max_text_chars: 5000
+  timeout_ms: 800
+
+coverage:
+  min_total: 80
+  min_src_models: 90
