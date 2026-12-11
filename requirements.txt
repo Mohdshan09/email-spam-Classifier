@@ -1,12 +1,7 @@
-# Runtime for the legacy Streamlit app (test.py).
-# Pinned to the environment that produced model.pkl / vectorizer.pkl.
-# Requires Python 3.12 (scikit-learn 1.4.2 has no 3.13 wheels).
-#
-# Verified from the pickles: scikit-learn 1.4.2, numpy 1.x (pickles reference numpy.core).
-# Other pins inferred from Anaconda 2024.06 (Python 3.12.4 + scikit-learn 1.4.2, per notebook metadata).
-scikit-learn==1.4.2
-numpy==1.26.4
-scipy==1.13.1
-pandas==2.2.2
-nltk==3.8.1
-streamlit==1.32.0
+# Runtime for the Streamlit app (test.py).
+# Matched to the scikit-learn 1.6.1 / NumPy 2.x environment that produced model.pkl and vectorizer.pkl.
+scikit-learn==1.6.1
+numpy>=2.0.0,<3.0.0
+scipy>=1.14.0,<2.0.0
+pandas>=2.2.0,<4.0.0
+streamlit>=1.32.0,<2.0.0
